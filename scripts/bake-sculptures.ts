@@ -4,6 +4,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {MeshoptSimplifier} from 'meshoptimizer';
 import {refineChefPigment} from './chef-pigment';
+import {refineImportedSurface} from './role-surface';
 import {fitFamilyProportions} from './family-calibration';
 import {fitChefProportions} from './chef-calibration';
 import {contactVisibility} from './sculpt-contact';
@@ -12,7 +13,11 @@ import {makeToy} from '../src/objects';
 import {KINDS,DEFAULT_COLORS,COLORS,type Kind} from '../src/family-data';
 
 const OUTPUT=process.env.SCULPT_OUT??'public/portraits';
-const ANGLES=[1.02,.11,.015,.17,1.05,-.80,.32,.30,-.40,-.55,.36,-.45,.52,.34,.08,-.79,.94,-.47,-.47,-.47];
+// 导入视角按角色名绑定；图鉴或轮播重排不会改变某款的基准朝向。
+const IMPORT_YAW:Record<Kind,number>={
+  plain:1.02,baby:.11,egg:.015,mouse:.17,pink:1.05,dog:-.80,bean:.32,swirl:.30,milk:-.40,rooster:-.55,
+  sigma:.36,cat:-.45,fish:.52,lop:.34,sun:.08,angel:-.79,hopper:.94,santa:-.47,deer:-.47,bunny:-.47
+};
 const SIGNATURE=0x32504c53;
 
 /** 生成节日款的染色权重，只让帽饰、耳饰及领结受印色影响。 */
@@ -33,10 +38,11 @@ function festive(kind:Kind){
 async function bake(kind:Kind):Promise<void>{
   const seasonal=kind==='santa'||kind==='deer'||kind==='bunny';
   const {geo,weight}=seasonal?festive(kind):bakeFigure(kind,true);
-  geo.rotateY(-ANGLES[KINDS.indexOf(kind)]);geo.rotateX(.065);geo.computeBoundingBox();
+  geo.rotateY(-IMPORT_YAW[kind]);geo.rotateX(.065);geo.computeBoundingBox();
   const box=geo.boundingBox!,height=box.max.y-box.min.y,center=box.getCenter(new T.Vector3());
   geo.translate(-center.x,-box.min.y,-center.z);geo.scale(1/height,1/height,1/height);
   if(kind==='milk')fitChefProportions(geo);else fitFamilyProportions(geo,kind);
+  refineImportedSurface(geo,kind);
   const pos=geo.getAttribute('position'),normal=geo.getAttribute('normal'),color=geo.getAttribute('color'),source=geo.index!;
   const ao=geo.getAttribute('surfaceAO'),belly=geo.getAttribute('inkDistance');
   const contact=contactVisibility(pos,normal,source);
@@ -58,7 +64,7 @@ async function bake(kind:Kind):Promise<void>{
   if(kind==='milk')refineChefPigment(pos,normal,finish,pigment,metrics);
   const positions=Float32Array.from(pos.array),indices=Uint32Array.from(source.array);
   const [coarse]=MeshoptSimplifier.simplifyWithAttributes(indices,positions,3,metrics,7,[.06,.06,.06,.35,.35,.35,.08],null,
-    Math.min(indices.length,Math.max(3600,3*Math.floor(indices.length*.045/3))),.035);
+    Math.min(indices.length,Math.max(3600,3*Math.floor(indices.length*(seasonal?.16:.060)/3))),.035);
   /** 去除闲置顶点，紧凑写入平滑法线和独立的颜色、遮蔽及光泽通道。 */
   async function pack(input:Uint32Array,suffix:string):Promise<void>{
     const used=Uint32Array.from(input),[remap,count]=MeshoptSimplifier.compactMesh(used);

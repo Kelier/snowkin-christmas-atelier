@@ -11,6 +11,6 @@ export async function loadAtelierPortraits():Promise<void>{
 export function atelierPortrait(toy:Toy):T.Mesh{
   const v=VOLUMES.get(toy.kind)!;
   const key=toy.kind+toy.color;let geo=GEOMETRIES.get(key);
-  if(!geo){geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(v.positions,3));geo.setAttribute('color',new T.BufferAttribute(sculptColors(v,toy.kind,toy.color,true),3));geo.setIndex(new T.BufferAttribute(v.indices,1));geo.computeVertexNormals();GEOMETRIES.set(key,geo);}
+  if(!geo){geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(v.positions,3));geo.setAttribute('color',new T.BufferAttribute(sculptColors(v,toy.kind,toy.color,'legacy'),3));geo.setIndex(new T.BufferAttribute(v.indices,1));geo.computeVertexNormals();GEOMETRIES.set(key,geo);}
   const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});return new T.Mesh(geo,mat);
 }

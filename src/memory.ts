@@ -7,10 +7,11 @@ import {attachFrostedGlass} from './frosted-glass';
 import {symbol,type AssemblySymbol} from './assembly-symbols';
 import {createAssemblyPicker} from './assembly-picker';
 import {onDeviceLost,rendererDevice} from './gpu-device';
-import {app,settings,Group,Geometry,Attribute,Mesh,Material,Vector2,Raycaster} from '../vendor/memory/assets/index-BwD7J03l.js';
-import type {BufferAttribute,InstancedMesh,Mesh as ThreeMesh,BufferGeometry,MeshBasicMaterial} from 'three';
+import {createBranchMaterial,branchGeometry,readBranchBulbs} from './branch-material';
+import {app,settings,Group,Mesh,Vector2,Vector3,Raycaster} from '../vendor/memory/assets/index-BwD7J03l.js';
+import type {BufferAttribute,InstancedMesh,Mesh as ThreeMesh,BufferGeometry} from 'three';
 import {KINDS,COLORS,LABELS,DEFAULT_COLORS,type Kind} from './family-data';
-import {loadVolume,sculptColors,portraitUrl} from './volume';
+import {loadVolume,portraitUrl} from './volume';
 import {createInspectionPanel} from './inspection-panel';
 import type {ViewMode} from './inspection-settings';
 import {meshVertices} from './mesh-vertices';
@@ -46,8 +47,10 @@ async function mountAssembly():Promise<void>{
   const group=new Group();group.name='MilkFamily';app.pineTree.group.add(group);group.visible=draft.visible;
   const branch=app.pineTree.group.getObjectByName('CrystalOrnaments') as InstancedMesh;
   const attr=branch.geometry.getAttribute('aOrnamentAnchor') as BufferAttribute;
-  const anchors=Array.from({length:attr.count},(_,i)=>({x:attr.getX(i),y:attr.getY(i),z:attr.getZ(i),r:attr.getW(i)}));
-  const geometry=new Map<string,BufferGeometry>(),material:MeshBasicMaterial=new Material({vertexColors:true,side:2,toneMapped:true,fog:true});
+  const tints=branch.geometry.getAttribute('aOrnamentTint') as BufferAttribute;
+  const bulbAt=readBranchBulbs(app.pineTree.group.getObjectByName('MemoryRibbons') as InstancedMesh);
+  const anchors=Array.from({length:attr.count},(_,i)=>({x:attr.getX(i),y:attr.getY(i),z:attr.getZ(i),r:attr.getW(i),tint:new Vector3().fromBufferAttribute(tints,i),bulb:bulbAt(attr.getX(i),attr.getY(i),attr.getZ(i))}));
+  const geometry=new Map<string,BufferGeometry>(),material=createBranchMaterial();
   const models:(ThreeMesh|null)[]=Array(17).fill(null),epochs:number[]=Array(17).fill(0);
   let slot=0,kind:Kind='plain',color:number=DEFAULT_COLORS.plain,inspection:CloudView|null=null,version=0,previous:HTMLElement|null=null;
   const root=document.querySelector<HTMLElement>('#app')!;
@@ -69,10 +72,10 @@ async function mountAssembly():Promise<void>{
     <div class="deck-gallery"><div class="role-carousel" role="region" aria-roledescription="轮播" aria-label="角色选择"></div>
       <div class="deck-tools"><div class="assembly-ink"><span data-color-name></span><div class="memory-colors" role="group" aria-label="挂件颜色"></div></div>
       <button type="button" data-install class="primary">${symbol('hang')}<span>挂上</span></button></div></div>
-    <div id="branch-settings" hidden><h3>枝位与树形</h3>
+    <div id="branch-settings" hidden><h3>枝位与排列</h3>
       <div class="memory-branch"><div class="branch-field"></div><div class="branch-field"></div></div>
       <button type="button" data-remove>取下当前挂件</button>
-      <div class="memory-foot"><label><input type="checkbox" data-pure><span class="assembly-switch" aria-hidden="true"></span>只看原景</label><a data-atelier>更多树形${symbol('forward')}</a></div>
+      <div class="memory-foot"><label><input type="checkbox" data-pure><span class="assembly-switch" aria-hidden="true"></span>只看原景</label></div>
       <button class="branch-done" type="button" data-done>返回角色${symbol('forward')}</button></div>
     <p class="memory-status" role="status" aria-live="polite"></p>`;
   const inspector=createInspectionPanel(value=>inspection?.configure(value)),cloud=inspector.panel;
@@ -98,11 +101,6 @@ async function mountAssembly():Promise<void>{
     clearTimeout(statusTimer);status.textContent=message;
     statusTimer=window.setTimeout(()=>{status.textContent='';},2400);
   }
-  const atelier=q<HTMLAnchorElement>('[data-atelier]');atelier.href='./atelier.html';
-  const embedded=(globalThis as typeof globalThis & {memoryAtelier?:string}).memoryAtelier;
-  if(embedded)atelier.onclick=e=>{e.preventDefault();const layer=document.createElement('div');layer.className='memory-other';
-    const frame=document.createElement('iframe');frame.title='树形工作室';frame.srcdoc=embedded;const back=document.createElement('button');back.textContent='返回原景';layer.append(frame,back);document.body.append(layer);
-    app.renderer.setAnimationLoop(null);back.onclick=()=>{layer.remove();app.renderer.setAnimationLoop(app.tick);location.reload();};};
   pure.checked=!draft.visible;
   const carousel=createRoleCarousel(q('.role-carousel'),id=>{
     kind=id;color=DEFAULT_COLORS[id];paintRole();
@@ -143,6 +141,13 @@ async function mountAssembly():Promise<void>{
       const shift=Math.max(0,ground-hangingY)/Math.max(.1,Math.hypot(a.x,a.z));
       m.position.set(a.x*(1.075+shift),Math.max(ground,hangingY),a.z*(1.075+shift));
       m.scale.setScalar(size);m.rotation.y=.34*Math.atan2(a.x,Math.max(.32,a.z));
+      // 转为挂件自身坐标，父树移动或挂件转向时仍以原水晶为光源。
+      const lamp=m.userData.branchLamp as InstanceType<typeof Vector3>;
+      group.localToWorld(lamp.set(a.x,a.y,a.z));m.worldToLocal(lamp);
+      m.userData.crystalTint.copy(a.tint);
+      const bulb=m.userData.bulbPosition as InstanceType<typeof Vector3>;
+      group.localToWorld(bulb.copy(a.bulb.position));m.worldToLocal(bulb);
+      m.userData.bulbPhase=a.bulb.phase;m.userData.bulbChain=a.bulb.chain;
     }
   }
   /** 换件时只请求对应角色的低模，防止快速切换时旧请求覆盖新选择。 */
@@ -151,9 +156,8 @@ async function mountAssembly():Promise<void>{
     if(!t){if(models[i])group.remove(models[i]!);models[i]=null;return null;}
     const vol=await loadVolume(t.kind,true);if(gen!==epochs[i])return null;
     const key=t.kind+t.color;let geo=geometry.get(key);
-    if(!geo){geo=new Geometry();geo.setAttribute('position',new Attribute(vol.positions,3));geo.setAttribute('color',new Attribute(sculptColors(vol,t.kind,t.color,true),3));
-      geo.setIndex(new Attribute(vol.indices,1));geometry.set(key,geo);}
-    const m=new Mesh(geo,material);m.name=LABELS[t.kind];m.userData.slot=i;m.renderOrder=3;
+    if(!geo){geo=branchGeometry(vol,t.kind,t.color);geometry.set(key,geo);}
+    const m=new Mesh(geo,material);m.name=LABELS[t.kind];m.userData.slot=i;m.userData.branchLamp=new Vector3();m.userData.crystalTint=new Vector3();m.userData.bulbPosition=new Vector3();m.renderOrder=3;
     if(models[i])group.remove(models[i]!);
     models[i]=m;group.add(m);arrange();return m;
   }

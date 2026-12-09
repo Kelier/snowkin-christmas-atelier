@@ -1,7 +1,15 @@
 import type * as Three from 'three';
 export const Group:typeof Three.Group;
 export const Mesh:typeof Three.Mesh;
+type Tsl=typeof import('three/tsl');
 export const Material:typeof Three.MeshBasicMaterial;
+export const BranchSurface:typeof import('three/webgpu').MeshStandardNodeMaterial;
+export const Irradiance:typeof import('three/src/nodes/lighting/IrradianceNode.js').default;
+export const attribute:Tsl['attribute'],reference:Tsl['reference'],normalWorld:Tsl['normalWorld'],positionWorld:Tsl['positionWorld'],modelWorldMatrix:Tsl['modelWorldMatrix'];
+export const vec4:Tsl['vec4'],float:Tsl['float'],colorNode:Tsl['color'];
+export const treeRadiance:ReturnType<Tsl['float']>,treeTime:ReturnType<Tsl['float']>;
+export const scenePalette:Readonly<Record<'garlandGold'|'silverWarm'|'grassTip'|'iceTeal'|'garnetGlow',number>>;
+export function treeWarmth(color:import('three/src/nodes/core/Node.js').default):ReturnType<Tsl['vec3']>;
 export const Attribute:typeof Three.BufferAttribute;
 export const Geometry:typeof Three.BufferGeometry;
 export const Texture:typeof Three.Texture;

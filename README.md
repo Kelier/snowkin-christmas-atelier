@@ -27,15 +27,15 @@
 
 ## 离线交付和资产再生成
 
-运行 `npm run pack:offline` 在 `delivery/` 生成完整 HTML。也可以运行 `python3 scripts/pack-memory.py /目标目录`。离线文件内含原景、角色、字体与树形工作室。
+运行 `npm run pack:offline` 在 `delivery/` 生成完整 HTML。也可以运行 `python3 scripts/pack-memory.py /目标目录`。离线文件内含树景、角色与字体，装配和角色近看均在同一页完成。
 
 模型与缩略图位于 `public/portraits/`。运行 `npm run bake:portraits` 用 TypeScript 雕刻配方重新生成 20 款近看与枝位模型。只重建某一角色时使用 `npm run bake:portraits -- fish`，只重建枝位模型可用 `npm run bake:branches`。运行 `npm run bake:carousel` 用近看着色器烘焙全部角色与配色的透明封面，需要支持 WebGPU 的 Chrome。枝位菜单使用图鉴缩略图。
 
 
 ## 图鉴形似度复检
 
-19 款角色各有轮廓、可见区域和辨识部位的标定，豆奶使用已有独立标定。彩色实拍按包围盒水平居中、统一到 480 像素高。奶粉、奶格玛和大耳奶兜只计算原图可见的上段。圣诞、麋鹿和雪兔小蛙与本项目设定缩略图做一致性比较。各款实测回归容差位于 `art/likeness-baselines.json`。
+19 款角色各有轮廓、可见区域和辨识部位的标定，豆奶使用已有独立标定。近景实体和真实挂入枝位的简化网格分别校验，两者的同视角轮廓交并比均须超过 95%。彩色实拍按包围盒水平居中、统一到 480 像素高。奶粉、奶格玛和大耳奶兜只计算原图可见的上段。圣诞、麋鹿和雪兔小蛙与本项目设定缩略图做一致性比较。各款实测回归容差位于 `art/likeness-baselines.json`。
 
 在已安装 Chrome 的环境中运行 `npm run verify:likeness -- /截图目录`。脚本会自启本地服务，经过实际装配入口拍摄 20 款 WebGPU 实体，检查轮廓交并比、双向轮廓距离和指定部位平均色差。测量用的 Python 环境需有 Pillow、NumPy 和 SciPy，可通过 `PYTHON` 指定解释器，通过 `CHROME_PATH` 指定 Chrome 路径。完整方法和通用测量器位于 `art/character-likeness-review/`。
 
-第一轮人工标志点记录在 `art/likeness-anchors.json`，坐标对应 240 × 160 的等比对齐画幅，原点在左上角。`scripts/family-shapes.json` 与 `scripts/family-contours.json` 保存两轮三次样条控制量，烘焙时连续施加并搬运法线。棚光拟合参数位于 `src/family-studio.json`，实体和点云从同一函数生成各自后端的着色代码。
+第一轮人工标志点记录在 `art/likeness-anchors.json`，坐标对应 240 × 160 的等比对齐画幅，原点在左上角。`scripts/family-shapes.json` 与 `scripts/family-contours.json` 保存两轮三次样条控制量。逐款的轮廓细调保存在 `scripts/role-surfaces.json`，烘焙时先调整实体、搬运法线，再生成枝上简化网格。棚光拟合参数位于 `src/family-studio.json`，实体和点云从同一函数生成各自后端的着色代码。

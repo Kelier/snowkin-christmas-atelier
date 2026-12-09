@@ -28,16 +28,16 @@ export function loadVolume(kind:Kind,branch=false):Promise<Volume>{
   if(!job){job=readVolume(kind,branch).catch(error=>{LIBRARY.delete(key);throw error;});LIBRARY.set(key,job);}return job;
 }
 /** 用模型上的印色权重换色；眼睛与嘴唇的权重为零。输出用于近看的显示色或树景的线性色。 */
-export function sculptColors(volume:Volume,kind:Kind,color:number,onTree=false):Float32Array{
+export function sculptColors(volume:Volume,kind:Kind,color:number,output:'display'|'linear'|'legacy'='display'):Float32Array{
   const coat=volume.colors,count=coat.length/4,out=new Float32Array(count*3),hex=COLORS[color].hex;
   const target=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255),native=color===DEFAULT_COLORS[kind];
   for(let i=0;i<count;i++){
     const a=i*4,b=i*3,w=native?0:coat[a+3]/255;
     const value=(.34*coat[a]+.53*coat[a+1]+.13*coat[a+2])/213;
-    const light=onTree?.79+.22*Math.max(0,(-.47*volume.normals[b]+.72*volume.normals[b+1]+.51*volume.normals[b+2])/32767):1;
+    const light=output==='legacy'?.79+.22*Math.max(0,(-.47*volume.normals[b]+.72*volume.normals[b+1]+.51*volume.normals[b+2])/32767):1;
     for(let j=0;j<3;j++){
       const raw=coat[a+j]/255,mixed=raw*(1-w)+Math.min(1,target[j]*value)*w;
-      const lit=mixed*light;out[b+j]=onTree?(lit<.04045?lit/12.92:((lit+.055)/1.055)**2.4):lit;
+      const lit=mixed*light;out[b+j]=output!=='display'?(lit<.04045?lit/12.92:((lit+.055)/1.055)**2.4):lit;
     }
   }
   return out;

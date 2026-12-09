@@ -54,18 +54,25 @@ def main():
     """输出逐角色测量结果，超出各款已实测的回归容差时返回非零。"""
     folder = Path(sys.argv[1])
     config = json.loads((ROOT/"art/likeness-baselines.json").read_text())
-    results, failures = {}, []
+    results, branches, failures = {}, {}, []
     for kind, rule in config.items():
         row, overlay = sample(kind,rule,folder/(kind+"-front.png"))
+        branch, branch_overlay = sample(kind,rule,folder/(kind+"-branch.png"))
+        branches[kind] = branch
+        branch_overlay.save(folder/(kind+"-branch-outline.png"))
+        for name, value in (("近景",row),("枝上",branch)):
+            if value["iou"] <= .95:
+                failures.append(f"{kind} {name}轮廓交并比 {value['iou']:.4f} 未超过 0.95")
         results[kind] = row
         overlay.save(folder/(kind+"-outline.png"))
         for field,limit in rule["limits"].items():
             if (row[field]<limit if field=="iou" else row[field]>limit):
                 failures.append(f"{kind} {field} = {row[field]:.3f} 超出界限 {limit:.3f}")
     (folder/"likeness-results.json").write_text(json.dumps(results,indent=2)+"\n")
+    (folder/"branch-results.json").write_text(json.dumps(branches,indent=2)+"\n")
     if failures:
         raise SystemExit("\n".join(failures))
-    print(f"{len(results)} 款通过同视角轮廓和局部外观校验")
+    print(f"{len(results)} 款近景与枝上模型均通过 95% 轮廓门槛，近景通过独立局部外观校验")
 
 if __name__ == "__main__":
     main()

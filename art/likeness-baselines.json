@@ -11,7 +11,7 @@
       20
     ],
     "limits": {
-      "iou": 0.9192,
+      "iou": 0.95,
       "meanEdgePx": 4.72,
       "patchRgb": 39.1
     }
@@ -62,7 +62,7 @@
       32
     ],
     "limits": {
-      "iou": 0.8971,
+      "iou": 0.95,
       "meanEdgePx": 5.8,
       "patchRgb": 20.65
     }
@@ -79,7 +79,7 @@
       30
     ],
     "limits": {
-      "iou": 0.8945,
+      "iou": 0.95,
       "meanEdgePx": 7.05,
       "patchRgb": 14.09
     }
@@ -96,7 +96,7 @@
       25
     ],
     "limits": {
-      "iou": 0.8659,
+      "iou": 0.95,
       "meanEdgePx": 7.68,
       "patchRgb": 38.15
     }
@@ -147,7 +147,7 @@
       54
     ],
     "limits": {
-      "iou": 0.9322,
+      "iou": 0.95,
       "meanEdgePx": 4.91,
       "patchRgb": 20.0
     }
@@ -198,7 +198,7 @@
       24
     ],
     "limits": {
-      "iou": 0.9447,
+      "iou": 0.95,
       "meanEdgePx": 2.85,
       "patchRgb": 21.58
     }
@@ -215,7 +215,7 @@
       24
     ],
     "limits": {
-      "iou": 0.9434,
+      "iou": 0.95,
       "meanEdgePx": 3.91,
       "patchRgb": 34.82
     }
@@ -232,7 +232,7 @@
       30
     ],
     "limits": {
-      "iou": 0.9396,
+      "iou": 0.95,
       "meanEdgePx": 4.64,
       "patchRgb": 38.95
     }
@@ -249,7 +249,7 @@
       44
     ],
     "limits": {
-      "iou": 0.8618,
+      "iou": 0.95,
       "meanEdgePx": 7.57,
       "patchRgb": 29.86
     }
