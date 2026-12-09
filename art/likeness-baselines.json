@@ -1,0 +1,342 @@
+{
+  "plain": {
+    "label": "奶蛙",
+    "reference": "plain-front.webp",
+    "visible": 1,
+    "detail": "抱腹指节",
+    "patch": [
+      82,
+      74,
+      34,
+      20
+    ],
+    "limits": {
+      "iou": 0.9192,
+      "meanEdgePx": 4.72,
+      "patchRgb": 39.1
+    }
+  },
+  "baby": {
+    "label": "小奶蛙",
+    "reference": "baby-front.webp",
+    "visible": 1,
+    "detail": "抬起的脚掌",
+    "patch": [
+      142,
+      98,
+      37,
+      35
+    ],
+    "limits": {
+      "iou": 0.9641,
+      "meanEdgePx": 2.78,
+      "patchRgb": 20.11
+    }
+  },
+  "egg": {
+    "label": "奶蛋",
+    "reference": "egg-front.webp",
+    "visible": 1,
+    "detail": "嘴和下颌过渡",
+    "patch": [
+      103,
+      40,
+      35,
+      18
+    ],
+    "limits": {
+      "iou": 0.9793,
+      "meanEdgePx": 2.07,
+      "patchRgb": 28.8
+    }
+  },
+  "mouse": {
+    "label": "奶鼠",
+    "reference": "mouse-front.webp",
+    "visible": 1,
+    "detail": "耳内凹面",
+    "patch": [
+      128,
+      6,
+      32,
+      32
+    ],
+    "limits": {
+      "iou": 0.8971,
+      "meanEdgePx": 5.8,
+      "patchRgb": 20.65
+    }
+  },
+  "pink": {
+    "label": "奶粉",
+    "reference": "pink-front.webp",
+    "visible": 0.8,
+    "detail": "腹部印色",
+    "patch": [
+      88,
+      46,
+      39,
+      30
+    ],
+    "limits": {
+      "iou": 0.8945,
+      "meanEdgePx": 7.05,
+      "patchRgb": 14.09
+    }
+  },
+  "dog": {
+    "label": "奶狗",
+    "reference": "dog-front.webp",
+    "visible": 1,
+    "detail": "笑口和牙齿",
+    "patch": [
+      122,
+      41,
+      44,
+      25
+    ],
+    "limits": {
+      "iou": 0.8659,
+      "meanEdgePx": 7.68,
+      "patchRgb": 38.15
+    }
+  },
+  "bean": {
+    "label": "奶豆",
+    "reference": "bean-front.webp",
+    "visible": 1,
+    "detail": "嘴部弧度",
+    "patch": [
+      72,
+      70,
+      58,
+      24
+    ],
+    "limits": {
+      "iou": 0.9754,
+      "meanEdgePx": 2.44,
+      "patchRgb": 19.63
+    }
+  },
+  "swirl": {
+    "label": "奶屎",
+    "reference": "swirl-front.webp",
+    "visible": 1,
+    "detail": "中间两层的接缝",
+    "patch": [
+      66,
+      87,
+      109,
+      16
+    ],
+    "limits": {
+      "iou": 0.9547,
+      "meanEdgePx": 3.96,
+      "patchRgb": 19.8
+    }
+  },
+  "rooster": {
+    "label": "奶鸡",
+    "reference": "rooster-front.webp",
+    "visible": 1,
+    "detail": "扇尾羽片",
+    "patch": [
+      64,
+      49,
+      38,
+      54
+    ],
+    "limits": {
+      "iou": 0.9322,
+      "meanEdgePx": 4.91,
+      "patchRgb": 20.0
+    }
+  },
+  "sigma": {
+    "label": "奶格玛",
+    "reference": "sigma-front.webp",
+    "visible": 0.71,
+    "detail": "托腮手指",
+    "patch": [
+      98,
+      26,
+      24,
+      23
+    ],
+    "limits": {
+      "iou": 0.9553,
+      "meanEdgePx": 3.5,
+      "patchRgb": 40.13
+    }
+  },
+  "cat": {
+    "label": "奶猫",
+    "reference": "cat-front.webp",
+    "visible": 1,
+    "detail": "前爪和趾端",
+    "patch": [
+      97,
+      143,
+      32,
+      17
+    ],
+    "limits": {
+      "iou": 0.9573,
+      "meanEdgePx": 3.64,
+      "patchRgb": 27.35
+    }
+  },
+  "fish": {
+    "label": "奶鱼",
+    "reference": "fish-front.webp",
+    "visible": 1,
+    "detail": "分叉尾鳍",
+    "patch": [
+      74,
+      134,
+      60,
+      24
+    ],
+    "limits": {
+      "iou": 0.9447,
+      "meanEdgePx": 2.85,
+      "patchRgb": 21.58
+    }
+  },
+  "lop": {
+    "label": "大耳奶兜",
+    "reference": "lop-front.webp",
+    "visible": 0.78,
+    "detail": "长耳粉色末端",
+    "patch": [
+      143,
+      25,
+      26,
+      24
+    ],
+    "limits": {
+      "iou": 0.9434,
+      "meanEdgePx": 3.91,
+      "patchRgb": 34.82
+    }
+  },
+  "sun": {
+    "label": "奶神",
+    "reference": "sun-front.webp",
+    "visible": 1,
+    "detail": "腹部逆光过渡",
+    "patch": [
+      85,
+      80,
+      67,
+      30
+    ],
+    "limits": {
+      "iou": 0.9396,
+      "meanEdgePx": 4.64,
+      "patchRgb": 38.95
+    }
+  },
+  "angel": {
+    "label": "奶天使",
+    "reference": "angel-front.webp",
+    "visible": 1,
+    "detail": "左翼羽片",
+    "patch": [
+      50,
+      48,
+      49,
+      44
+    ],
+    "limits": {
+      "iou": 0.8618,
+      "meanEdgePx": 7.57,
+      "patchRgb": 29.86
+    }
+  },
+  "hopper": {
+    "label": "奶跳蛙",
+    "reference": "hopper-front.webp",
+    "visible": 1,
+    "detail": "腹侧与后足",
+    "patch": [
+      124,
+      119,
+      66,
+      26
+    ],
+    "limits": {
+      "iou": 0.9776,
+      "meanEdgePx": 2.29,
+      "patchRgb": 20.67
+    }
+  },
+  "santa": {
+    "label": "圣诞小蛙",
+    "reference": "santa-thumb.webp",
+    "visible": 1,
+    "detail": "帽缘和帽身",
+    "patch": [
+      99,
+      10,
+      37,
+      18
+    ],
+    "limits": {
+      "iou": 0.9663,
+      "meanEdgePx": 1.93,
+      "patchRgb": 18.17
+    }
+  },
+  "deer": {
+    "label": "麋鹿小蛙",
+    "reference": "deer-thumb.webp",
+    "visible": 1,
+    "detail": "角枝分叉",
+    "patch": [
+      86,
+      3,
+      53,
+      22
+    ],
+    "limits": {
+      "iou": 0.9609,
+      "meanEdgePx": 1.86,
+      "patchRgb": 16.11
+    }
+  },
+  "bunny": {
+    "label": "雪兔小蛙",
+    "reference": "bunny-thumb.webp",
+    "visible": 1,
+    "detail": "双耳内侧",
+    "patch": [
+      98,
+      3,
+      38,
+      27
+    ],
+    "limits": {
+      "iou": 0.9527,
+      "meanEdgePx": 2.37,
+      "patchRgb": 20.76
+    }
+  },
+  "milk": {
+    "label": "豆奶",
+    "reference": "milk-front.webp",
+    "visible": 1,
+    "detail": "碗沿和奶面",
+    "patch": [
+      123,
+      80,
+      53,
+      23
+    ],
+    "limits": {
+      "iou": 0.963,
+      "meanEdgePx": 2.41,
+      "patchRgb": 33.64
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "角色建模逐轮对照"
+  short_description: "按角色图鉴定位轮廓、五官和姿态误差，并在多视角实拍里复核"
+  default_prompt: "用 $character-likeness-review 对照图鉴检查角色模型，修正差异并保留逐轮实拍。"

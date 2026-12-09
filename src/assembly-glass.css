@@ -1,0 +1,92 @@
+/* 夜色玻璃的左上与右下共用缓弧，角色在一整块连续的透景上滑动。 */
+#assembly-drawer{
+  --deck-inset:22px;
+  width:min(354px,calc(100% - 32px));padding:12px var(--deck-inset) 17px;
+  border:1px solid rgb(188 212 199 / .27);border-radius:31px 14px 36px 14px / 23px 14px 25px 14px;
+  background:linear-gradient(145deg,rgb(11 27 35 / .79),rgb(13 41 40 / .65) 68%,rgb(8 26 29 / .79));
+  -webkit-backdrop-filter:blur(13px) saturate(.85);backdrop-filter:blur(13px) saturate(.85);
+  box-shadow:inset 0 1px rgb(252 239 209 / .08),0 12px 50px rgb(0 10 17 / .13);
+}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.deck-head{display:flex;align-items:center;gap:10px;flex:none;min-height:36px;}
+.deck-position{display:flex;align-items:baseline;gap:7px;flex:1;font:400 10px/1 var(--assembly-number);letter-spacing:.04em;color:#b9cbc5;font-variant-numeric:tabular-nums}
+.deck-position [data-count]{font-size:15px;color:#f2e9d5}
+.deck-position span:nth-child(2){color:#9aafa5}
+#assembly-drawer .deck-head button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 4px;min-height:36px;border:0;background:none;border-radius:6px;color:#dbe4da;font-size:12px}
+.deck-head .assembly-symbol{width:16px;height:16px}
+#assembly-drawer .assembly-close{width:34px;padding:0;color:#c6d6d1}
+#assembly-drawer [data-settings][aria-expanded=true]{color:var(--assembly-gold)}
+.deck-gallery{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.role-carousel{position:relative;isolation:isolate;}
+#assembly-drawer .role-cover{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;color:#f9efdb;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:10px}
+.role-window{display:block;position:relative;overflow:hidden;height:clamp(150px,25dvh,220px)}
+.role-window::before{content:"";position:absolute;bottom:13%;left:50%;transform:translateX(-50%);width:47%;height:9%;background:radial-gradient(ellipse,rgba(0,9,11,.37),transparent 70%);pointer-events:none}
+.role-track{display:flex;height:100%;width:100%;transform:translateX(-100%);pointer-events:none}
+.role-track img{display:block;flex:0 0 100%;width:100%;min-width:0;height:100%;box-sizing:border-box;object-fit:contain;object-position:50% 52%;padding:10px 19% 14px;pointer-events:none}
+#assembly-drawer .role-step{position:absolute;z-index:1;top:calc(clamp(150px,25dvh,220px) * .5 - 22px);display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;color:#c7d7cb;background:none}
+.role-step::before{content:"";position:absolute;inset:5px;border-radius:inherit;border:1px solid rgb(200 220 209 / .26)}
+.role-step:hover::before{border-color:var(--assembly-rim);background:rgb(229 238 219 / .05)}
+.role-step[data-prev]{left:0}.role-step[data-next]{right:0}
+.role-step svg{width:18px;height:18px}
+.role-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 14px}
+.role-name{font:400 clamp(26px,3.4vw,32px)/1.2 var(--assembly-lead);letter-spacing:.02em}
+.role-clip{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#f1dec1;white-space:nowrap}
+.role-clip i{display:grid;place-items:center;width:26px;height:26px;border:1px solid rgb(237 209 157 / .50);border-radius:50%}
+.role-clip i::after{content:"";width:7px;height:8px;clip-path:polygon(0 0,100% 50%,0 100%);background:currentColor;margin-left:2px}
+.role-cover:hover .role-clip{text-decoration:underline;text-underline-offset:4px}
+.deck-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid rgb(205 223 203 / .18);padding-top:12px}
+#assembly-drawer .assembly-ink{display:grid;align-content:center;justify-content:start;gap:1px;border:0;margin:0;padding:0}
+[data-color-name]{color:#e0e8da;font-size:11px}
+#assembly-drawer .memory-colors{gap:0;margin-left:-4px}
+#assembly-drawer .memory-colors button{width:24px;height:26px}
+#assembly-drawer .memory-colors button:before{width:12px;height:12px;outline-offset:2px}
+#assembly-drawer [data-install],#assembly-drawer .branch-done{display:flex;justify-content:center;align-items:center;gap:6px;min-height:41px;padding:0 18px;border:1px solid rgb(230 221 193 / .35);border-radius:999px;background:#e6d7b7;color:#20312d;font-size:14px;white-space:nowrap}
+#assembly-drawer [data-install]:hover,#assembly-drawer .branch-done:hover{background:#f2e3bf;color:#182723}
+[data-install] svg{width:16px;height:16px}
+#branch-settings{position:relative;min-height:min(310px,59dvh);padding:13px 0 0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#branch-settings h3{font:400 25px/1.4 var(--assembly-lead);margin:0 0 15px}
+#branch-settings .memory-branch{margin:0 0 8px}
+#branch-settings .branch-options{max-height:min(155px,23dvh);background:#12272b}
+#branch-settings [data-remove]{background:transparent;border:0;padding:8px 0;color:#dfccb6;min-height:38px}
+#branch-settings [data-remove]:disabled{opacity:.42;cursor:default}
+#branch-settings .memory-foot{margin-top:8px;border-block:1px solid var(--assembly-quiet-line)}
+#branch-settings .branch-done{margin:16px 0 0 auto}
+@media(max-width:600px){
+  #assembly-drawer{--deck-inset:17px;width:auto;max-width:370px;max-height:66dvh;padding-block:8px 12px}
+  .role-carousel{--mobile-stage:clamp(108px,19dvh,166px)}
+  .role-window{height:var(--mobile-stage)}
+  #assembly-drawer .role-step{top:calc(var(--mobile-stage) * .5 - 22px)}
+  .role-caption{padding-bottom:10px}.role-name{font-size:25px}.deck-tools{padding-top:8px}
+}
+@media(max-height:530px) and (orientation:landscape){
+  #assembly-drawer{--deck-inset:16px;padding-block:5px 10px;max-height:calc(100dvh - 12px);width:min(310px,56%)}
+  .role-window{height:clamp(74px,30dvh,125px)}
+  #assembly-drawer .role-step{top:calc(clamp(74px,30dvh,125px) * .5 - 22px)}
+  .role-caption{padding-block:0 6px}.role-name{font-size:23px}.deck-tools{padding-top:6px}
+  #branch-settings{min-height:0;padding-top:4px}#branch-settings .branch-options{max-height:26dvh}
+}
+@supports not (backdrop-filter:blur(1px)){#assembly-drawer{background:#10292d}}
+@media(prefers-reduced-transparency:reduce){#assembly-drawer{background:#10292d;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* 焦点落在播放提示上，滚动画口不会裁掉焦点环。 */
+#assembly-drawer .role-cover:focus-visible{outline:none}
+.role-cover:focus-visible .role-clip{outline:2px solid var(--assembly-gold);outline-offset:4px;border-radius:14px}
+.exhibition-controls .assembly-launcher{
+  width:auto;min-width:64px;gap:6px;padding:0 12px;
+  color:#eee2cb;border-color:rgba(215,214,185,.38);background:rgba(9,27,32,.47);
+  font:400 13px/1 var(--assembly-type);white-space:nowrap
+}
+.assembly-launcher svg{width:16px;height:16px}
+.assembly-launcher:focus-visible{outline:2px solid var(--assembly-gold);outline-offset:3px}
+.assembly-launcher[aria-expanded=true]{color:var(--assembly-gold);border-color:var(--assembly-rim)}
+.inspect-back [data-back-label]{font-weight:400}
+@media(max-width:760px){
+  .exhibition-controls{position:relative}
+  .exhibition-controls .assembly-launcher{position:absolute;right:0;bottom:calc(100% + 10px)}
+}
+@media(max-width:600px){
+  .exhibition-overlay:has(.assembly-launcher){flex-direction:column;align-items:stretch;justify-content:flex-end;gap:12px}
+  .exhibition-overlay:has(.assembly-launcher) .exhibition-meta{min-width:0;max-width:100%}
+  .exhibition-controls:has(.assembly-launcher){gap:8px}
+  .exhibition-controls .assembly-launcher{position:static}
+  .exhibition-overlay:has(.assembly-launcher) .cinema-reel{top:max(18px,env(safe-area-inset-top));bottom:auto}
+}

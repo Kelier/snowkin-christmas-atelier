@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071121"><meta name="description" content="在夜色中转动、拆开、亲手拼装一棵奶蛙圣诞树。">
+<title>奶蛙圣诞树</title><link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/style.css"></head><body>
+<a class="skip" href="#visual">跳到三维现场</a>
+<main id="workbench" aria-label="奶蛙圣诞树装配台"><section id="studio" data-station="0">
+<div class="drawing" id="visual" tabindex="-1" aria-label="滚轮切换整树、分层与近观，拖动旋转"><div class="snow" aria-hidden="true"></div><div id="scene"><img src="./opening.webp" data-mobile="./opening-tall.webp" class="placeholder" alt="奶蛙圣诞树"></div>
+<div class="dock" role="group" aria-label="现场操作"><button id="templateEntry" aria-haspopup="dialog"><i data-icon="tree"></i>模板</button><button id="editEntry" aria-haspopup="dialog"><i data-icon="layers"></i>装配</button><button id="menuTrigger" aria-haspopup="dialog" aria-label="打开菜单" title="菜单"><i data-icon="sliders"></i></button></div>
+<div id="picked" hidden><span id="pickedText"></span><button id="remove" aria-label="取下奶蛙" title="取下奶蛙"><i data-icon="bin"></i></button><button id="deselect" aria-label="取消选择" title="取消选择"><i data-icon="cross"></i></button></div>
+
+</div></section>
+<section id="shelf" aria-label="我的作品" hidden><div class="shelf-intro"><button id="back" class="outline">回到现场</button></div><div id="gallery"></div></section></main>
+<dialog id="templatesDialog" aria-label="选择树形模板"><div class="dialog-head"><button class="close" data-close="templatesDialog" aria-label="关闭模板">×</button></div><div class="template-spread"><figure class="template-plate" aria-hidden="true"><img id="templatePreview" alt=""></figure><div class="template-index"><div class="template-grid" id="templates"></div><details class="classic-templates"><summary>早期树形</summary><div id="classicTemplates"></div></details></div></div></dialog>
+<dialog id="menuDialog" aria-label="现场菜单"><div class="dialog-head"><button class="close" data-close="menuDialog" aria-label="关闭菜单">×</button></div><div class="menu-body">
+<nav class="stations" aria-label="镜头位置"><button id="treeMode" aria-pressed="true">总览</button><button id="layerMode" aria-pressed="false">分层</button><button id="singleMode" aria-pressed="false">近观</button></nav>
+<div class="menu-rows"><button id="menuParts">零件与配色</button><button id="seats">选择枝位 <span><strong id="toyCount">13</strong> / 17</span></button><button id="save">保存作品</button><button id="shelfTab">我的作品</button><button id="studioTab" hidden>回到现场</button><button id="more">装配工具</button><button id="guide">操作指南</button></div>
+<div class="menu-status"><span id="treeName">经典松树</span><samp id="backend">载入场景</samp></div></div></dialog>
+<dialog id="partsDrawer" aria-label="装配零件"><div class="dialog-head"><button class="close" data-close="partsDrawer" aria-label="关闭零件抽屉">×</button></div>
+<div class="parts-content"><div class="role-line"><strong id="selectedRole">奶蛙</strong><button id="familyBook">全部款式</button></div><div id="kinds" class="kinds"></div><div class="tray-pager"><button id="prevKinds" aria-label="上一组角色">上一组</button><output id="pageLabel"></output><button id="nextKinds" aria-label="下一组角色">下一组</button></div>
+<fieldset><legend><span id="colorLabel">角色配色</span> <output id="colorName"></output></legend><div id="colors" class="swatches"></div></fieldset><fieldset id="shapeBlock"><legend>树形结构</legend><button id="allTemplates" class="template-link" aria-haspopup="dialog"></button></fieldset>
+<button class="primary" id="place"><i data-icon="plus"></i><span>放上奶蛙</span></button></div></dialog>
+<dialog id="dialog" aria-label="操作对话框"><div class="dialog-head"><button id="close" class="close" aria-label="关闭">×</button></div><div id="modalBody"></div></dialog>
+<dialog id="toolDialog" aria-label="装配工具"><div class="dialog-head"><button id="closeTools" class="close" aria-label="关闭">×</button></div><div class="tool-list"><button id="portrait">17 款全家福</button><button id="shuffle">随机拼搭</button><button id="clear">清空枝位</button><button id="undo" disabled>撤销</button><button id="redo" disabled>重做</button><button id="spin" aria-pressed="false">自动旋转</button><button id="lamp" aria-pressed="false">切换侧光</button><button id="squeeze">捏一下</button><button id="zoomIn">放大</button><button id="zoomOut">缩小</button><button id="home">视角复位</button></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div><noscript><p class="no-script">打开 JavaScript 后即可转动和拼装圣诞树。</p></noscript>
+<script type="module" src="./src/app.ts"></script></body></html>

@@ -1,0 +1,30 @@
+{
+  "name": "snowkin-atelier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "bake:models": "esbuild scripts/bake-models.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/frog-bake.mjs && node node_modules/.cache/frog-bake.mjs",
+    "verify:models": "esbuild scripts/verify-models.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/verify-figures.mjs && node node_modules/.cache/verify-figures.mjs",
+    "bake:branches": "npm run bake:portraits -- --branches",
+    "bake:portraits": "esbuild scripts/bake-sculptures.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/bake-sculptures.mjs && node node_modules/.cache/bake-sculptures.mjs",
+    "pack:offline": "python3 scripts/pack-memory.py",
+    "verify:likeness": "esbuild scripts/capture-likeness.ts --bundle --packages=external --platform=node --format=esm --outfile=node_modules/.cache/verify-likeness.mjs && node node_modules/.cache/verify-likeness.mjs",
+    "bake:carousel": "esbuild scripts/bake-carousel.ts --bundle --packages=external --platform=node --format=esm --outfile=node_modules/.cache/bake-carousel.mjs && node node_modules/.cache/bake-carousel.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "@sparkjsdev/spark": "2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/three": "0.180.0",
+    "esbuild": "0.25.12",
+    "meshoptimizer": "0.22.0",
+    "playwright-core": "1.65.2",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  }
+}
