@@ -20,6 +20,8 @@ export function frameAssembly(view:SceneView,drawer:HTMLElement,overview:boolean
   let mode:Framing=overview&&(director.awaitingOpening||director.ownsCamera)?'overview':'scene';
   let frame=0,projectionMix=1,startX=0,startY=0,startZoom=zoom;
   let width=innerWidth,height=innerHeight,freeWidth=width,freeHeight=height;
+  const pausedForPick=!overview&&director.isPlaying;
+  if(pausedForPick)view.setCinemaPlaying(false);
   if(mode==='overview'){view.setCinemaPlaying(false);view.jumpToShot(OVERVIEW_SHOT);}
 
   /** 将光轴落在树景可见区域的中心，给右侧面板或手机底部面板留出空间。 */
@@ -103,7 +105,10 @@ export function frameAssembly(view:SceneView,drawer:HTMLElement,overview:boolean
   /** 收起面板时恢复完整视口；未挂件的全景浏览回到原先的电影进度。 */
   function close():void{
     stop();observer.disconnect();window.removeEventListener('resize',resize);
-    if(mode==='scene')return;
+    if(mode==='scene'){
+      if(pausedForPick&&director.ownsCamera&&director.currentShotIndex===shot&&!director.isPlaying)view.setCinemaPlaying(true);
+      return;
+    }
     camera.zoom=zoom;
     if(priorView?.enabled)camera.setViewOffset(priorView.fullWidth,priorView.fullHeight,priorView.offsetX,priorView.offsetY,priorView.width,priorView.height);
     else camera.clearViewOffset();

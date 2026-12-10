@@ -47,8 +47,10 @@
 #branch-settings h3{font:400 25px/1.4 var(--assembly-lead);margin:0 0 15px}
 #branch-settings .memory-branch{margin:0 0 8px}
 #branch-settings .branch-options{max-height:min(155px,23dvh);background:#12272b}
-#branch-settings [data-remove]{background:transparent;border:0;padding:8px 0;color:#dfccb6;min-height:38px}
-#branch-settings [data-remove]:disabled{opacity:.42;cursor:default}
+#branch-settings .branch-removals{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#scene-canvas[data-branch-hover]{cursor:pointer!important}
+#branch-settings .branch-removals button{background:transparent;border:0;padding:8px 0;color:#dfccb6;min-height:38px}
+#branch-settings .branch-removals button:disabled{opacity:.42;cursor:default}
 #branch-settings .memory-foot{margin-top:8px;border-block:1px solid var(--assembly-quiet-line)}
 #branch-settings .branch-done{margin:16px 0 0 auto}
 @media(max-width:600px){
@@ -90,3 +92,5 @@
   .exhibition-controls .assembly-launcher{position:static}
   .exhibition-overlay:has(.assembly-launcher) .cinema-reel{top:max(18px,env(safe-area-inset-top));bottom:auto}
 }
+.branch-focus{position:fixed;top:0;left:0;z-index:8;box-sizing:border-box;pointer-events:none;border:1px solid rgb(255 228 162 / .85);border-radius:50%;box-shadow:0 0 0 1px rgb(36 34 29 / .52)}
+.branch-focus[hidden]{display:none}
